@@ -3,91 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Formulario de Registro</title>
+  <title>Iniciar Sesión</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="container">
-    <h1>Formulario de Registro</h1>
+    <h1>Iniciar Sesión</h1>
 
-    <div id="config-panel" class="card">
-      <h2>Configuración de GitHub</h2>
-      <p class="hint">Los datos se guardarán en un archivo JSON en tu repositorio de GitHub.</p>
+    <form id="login-form" class="card">
       <div class="form-group">
-        <label for="gh-token">Token de GitHub (Personal Access Token)</label>
-        <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx" />
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" placeholder="Tu usuario" required />
       </div>
       <div class="form-group">
-        <label for="gh-owner">Usuario / Organización</label>
-        <input type="text" id="gh-owner" placeholder="tu-usuario" />
+        <label for="contrasena">Contraseña</label>
+        <input type="password" id="contrasena" placeholder="••••••••" required />
       </div>
-      <div class="form-group">
-        <label for="gh-repo">Repositorio</label>
-        <input type="text" id="gh-repo" placeholder="nombre-del-repo" />
-      </div>
-      <button class="btn btn-secondary" onclick="saveConfig()">Guardar Configuración</button>
-      <span id="config-status"></span>
-    </div>
-
-    <form id="registro-form" class="card">
-      <h2>Datos del Usuario</h2>
-
-      <div class="form-group">
-        <label for="nombre">Nombre completo *</label>
-        <input type="text" id="nombre" placeholder="Juan Pérez" required />
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="edad">Edad *</label>
-          <input type="number" id="edad" min="1" max="120" placeholder="25" required />
-        </div>
-        <div class="form-group">
-          <label for="genero">Género</label>
-          <select id="genero">
-            <option value="">Seleccionar...</option>
-            <option value="masculino">Masculino</option>
-            <option value="femenino">Femenino</option>
-            <option value="otro">Otro</option>
-            <option value="prefiero_no_decir">Prefiero no decir</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="correo">Correo electrónico *</label>
-        <input type="email" id="correo" placeholder="juan@ejemplo.com" required />
-      </div>
-
-      <div class="form-group">
-        <label for="telefono">Teléfono</label>
-        <input type="tel" id="telefono" placeholder="+52 55 1234 5678" />
-      </div>
-
-      <div class="form-group">
-        <label for="ciudad">Ciudad</label>
-        <input type="text" id="ciudad" placeholder="Ciudad de México" />
-      </div>
-
-      <div class="form-group">
-        <label for="ocupacion">Ocupación</label>
-        <input type="text" id="ocupacion" placeholder="Desarrollador de software" />
-      </div>
-
-      <div class="form-group">
-        <label for="mensaje">Mensaje / Comentarios</label>
-        <textarea id="mensaje" rows="3" placeholder="Escribe algo..."></textarea>
-      </div>
-
-      <button type="submit" class="btn btn-primary">Registrar</button>
+      <button type="submit" class="btn btn-primary">Entrar</button>
       <div id="form-status"></div>
     </form>
-
-    <div id="registros-panel" class="card">
-      <h2>Registros guardados <span id="registros-count"></span></h2>
-      <button class="btn btn-secondary" onclick="loadRegistros()">Actualizar lista</button>
-      <div id="registros-list"></div>
-    </div>
   </div>
 
   <script src="app.js"></script>
